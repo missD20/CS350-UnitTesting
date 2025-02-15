@@ -22,6 +22,26 @@ public class TestWordCounter {
         assertThat(iter.hasNext(), is(false));
         assertThat(wc.toString(), notNullValue());
     }
+    
+  @Test
+public final void testAddInstance() {
+    WordCounter wc = new WordCounter();
+    String[] inputs = {"hello", "world", "Hello", "hello"};
+    for (String word: inputs) {
+        wc.addInstance(word);
+    }
+    assertThat(wc.numberOfDistinctWords(), is(3));
+    assertThat(wc.toString(), containsString("hello"));
+    assertThat(wc.toString(), containsString("Hello"));
+    assertThat(wc.toString(), containsString("world"));
 
+    WordCount[] expected = { new WordCount("hello", 2),
+                             new WordCount("Hello", 1),
+                             new WordCount("world", 1)
+                           };
+    assertThat(wc, containsInAnyOrder(expected));
+}
+
+    
 
 }
