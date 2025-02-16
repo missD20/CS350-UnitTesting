@@ -40,6 +40,7 @@ public final void testAddInstance() {
                              new WordCount("world", 1)
                            };
     assertThat(wc, containsInAnyOrder(expected));
+    assertThat(wc, containsInAnyOrder(expected));
 }
 
     
